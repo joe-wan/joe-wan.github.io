@@ -1,5 +1,5 @@
 ---
-layout: splash
+layout: blog-post
 title: "Invited Talk: PopBio on the Dark Side"
 ---
 
