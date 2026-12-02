@@ -4,14 +4,14 @@ title: A unified theory of community structure and function
 layout: single
 author_profile: true
 ---
-[English](#project-information) | [Deutsch](#projektbeschreibung)
+[English](#en) &mdash; [Deutsch](#de)
 
 &ldquo;A unified theory of community structure&rdquo; is a three-year project (2026&ndash;2029) made possibly by the Austrian Science Fund's ESPRIT program.
 The project is hosted by the [AG Biodiversity Sciences](https://biologie.uni-graz.at/en/unsere-forschung/ag-biodiversity-sciences-adam-clark) (Assoz. Prof. [Adam T. Clark](https://www.adamclarktheecologist.com/)) at the University of Graz, and led by principal
 investigator [Dr. Joe Wan](https://joe-wan.github.io/).
 Prof. [Po-Ju Ke](https://www.pojuke.com/) (National Taiwan University) is an international project partner.
 
-## Project information
+## Project information {#en}
 
 Ecological communities differ not only in the number of species they contain, but also in how rare or common these species are. For example, tropical forests contain many more species than temperate forests. At the same time, the majority of these species occur very rarely, in contrast to temperate forests, where all species are relatively common. Both aspects are important in order to understand how an ecological community functions. For example, to understand how a forest will grow under climate change, we need to know which species occur and how common or rare they will be, since the most abundant species will likely have the greatest impact on forest growth. Yet we currently understand the first aspect, the number of species, much better than the second, the abundance of species, or in other words, community structure. Mathematically, it is much more difficult to predict the structure of an ecological community than just to understand how many species it contains. This is because complicated interactions within the entire community determine how abundant its individual species are.
 
@@ -27,7 +27,7 @@ This project aims to develop a new, unified theory that predicts how many specie
 
 Overall, this project will reveal fundamental rules that complete existing ecological theories in order to better predict the structure and function of ecological communities. This will help us to understand how ecosystems might look in a changing world and how we can better protect them.
 
-## Projektbeschreibung
+## Vereinigte Theorie der Gemeinschaftsstruktur und -funktion {#de}
 
 Ökologische Gemeinschaften unterscheiden sich nicht nur dahingehend, wie viele Arten in ihnen leben, sondern auch, wie häufig oder selten diese Arten sind. In tropischen Wäldern finden sich zum Beispiel mehr Baumarten als in Wäldern der gemäßigten Zonen. Gleichzeitig kommt der Großteil dieser tropischen Arten nur sehr selten vor, anders als in gemäßigten Wäldern, in denen jede Art relativ häufig vorkommt. Beide Aspekte sind notwendig, um zu verstehen, wie eine ökologische Gemeinschaft funktioniert. Um zum Beispiel zu verstehen, wie ein Wald unter den Bedingungen des Klimawandels wachsen wird, müssen wir wissen, welche Arten vorkommen und wie häufig oder selten sie sein werden, da die häufigsten Arten wahrscheinlich den größten Einfluss auf das Wachstum des Waldes haben werden. Leider kennen wir bisher vor allem den ersten Aspekt viel besser, also die Zahl der Arten, als den zweiten, nämlich die Häufigkeit der Arten, also die Gemeinschaftsstruktur. Mathematisch ist es viel schwieriger, die Struktur einer ökologischen Gemeinschaft vorherzusagen, als nur zu verstehen, wie viele Arten darin vorkommen. Dies liegt daran, dass komplizierte Wechselwirkungen innerhalb der ganzen Gemeinschaft bestimmen, wie häufig ihre einzelnen Arten sind.
 
