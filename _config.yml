@@ -84,12 +84,12 @@ analytics:
 
 # Site Author
 author:
-  name             : "Joe Wan"
+  name             : "Joe Wan (萬舟)"
   avatar           : assets/images/photo_square.jpg
   bio              : "Community ecologist, theoretician, natural historian. Post-doc @ National Taiwan University."
-  location         : "Taipei, Taiwan"
+  location         : "Graz, Austria"
   email            :
-  mail_obf         : "qjoewan94q@qgmailq.com"
+  mail_obf         : "qjoe.wanq@quni-grazq.at"
   uri              :
   bitbucket        :
   codepen          :
@@ -108,7 +108,7 @@ author:
   stackoverflow    : # "123456/username" (the last part of your profile url, e.g. http://stackoverflow.com/users/123456/username)
   steam            :
   tumblr           :
-  twitter          : "joe_wan_eco"
+  # twitter          : "joe_wan_eco"
   vine             :
   weibo            :
   xing             :
@@ -116,6 +116,7 @@ author:
   inaturalist      : joewan
   mushroomobserver : # 9864
   google_scholar   : Ash1T88AAAAJ
+  orcid            : 0000-0001-5950-2353
 
 
 # Reading Files

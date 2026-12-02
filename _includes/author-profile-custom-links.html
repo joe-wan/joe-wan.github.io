@@ -14,6 +14,22 @@
   </li>
 {% endif %}
 
+{% if author.google_scholar %}
+  <li>
+    <a href="https://scholar.google.com/citations?user={{ author.google_scholar }}" itemprop="sameAs">
+      <i class="fa fa-fw fa-graduation-cap" aria-hidden="true"></i> Google Scholar
+    </a>
+  </li>
+{% endif %}
+
+{% if author.orcid %}
+  <li>
+    <a href="https://orcid.org/{{ author.orcid }}" itemprop="sameAs">
+      <i class="fa fa-fw fa-id-badge" aria-hidden="true"></i> ORCID
+    </a>
+  </li>
+{% endif %}
+
 {% if author.inaturalist %}
 <li>
   <a href="http://www.inaturalist.org/people/{{ author.inaturalist }}" itemprop="sameAs">
