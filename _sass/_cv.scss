@@ -1,0 +1,159 @@
+.page__content .cv-updated {
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+}
+
+.cv-pdf__document {
+  display: block;
+  width: 100%;
+  height: 85vh;
+  min-height: 30rem;
+  border: 1px solid $border-color;
+}
+
+/*
+   CV typography and date/content columns.
+
+   Use Markdown ## headings inside .cv. Each .cv-entries definition list pairs
+   a date in <dt> with its content in <dd>. Paragraphs in an entry are compact;
+   .cv-line explicitly adds a compact line, while .cv-block adds space above
+   a thesis, topic list, or other secondary block. Adjust the shared column
+   width and gaps below to keep every section aligned.
+*/
+
+.cv {
+  --cv-date-width: 15ch; /* Fits a full MM/YYYY–MM/YYYY date range. */
+  --cv-column-gap: 1.15em;
+  --cv-entry-gap: 0.7em;
+
+  line-height: 1.4;
+
+  .cv-entries {
+    display: grid;
+    grid-template-columns: var(--cv-date-width) minmax(0, 1fr);
+    gap: var(--cv-entry-gap) var(--cv-column-gap);
+    align-items: start;
+    margin: 0 0 1.25em;
+
+    dt,
+    dd {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      font-family: inherit;
+      font-size: 1em;
+      font-weight: normal;
+      text-align: left;
+    }
+
+    dt {
+      grid-column: 1;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cv-years {
+      white-space: normal;
+    }
+
+    dd {
+      grid-column: 2;
+
+      p {
+        margin: 0;
+      }
+
+      .cv-block {
+        margin-top: 0.55em;
+      }
+    }
+  }
+
+  .cv-line {
+    display: block;
+    margin: 0;
+  }
+
+  .cv-publication-heading,
+  .cv-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25em 1em;
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+  }
+
+  .cv-publication-heading {
+    margin: 1em 0 0.6em;
+  }
+
+  .cv-section-heading {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    margin: 2.5em 0 0.625em;
+    padding-bottom: 0.625em;
+    border-bottom: 1px solid $border-color;
+
+    h2 {
+      padding: 0;
+      border: 0;
+    }
+
+    .cv-publication-key {
+      min-width: 0;
+      justify-self: end;
+      text-align: right;
+    }
+  }
+
+  .cv-publications {
+    h3 {
+      font-size: 1em;
+      font-style: italic;
+    }
+
+    > h3 {
+      margin: 1em 0 0.6em;
+    }
+
+    > p {
+      margin: 0 0 0.7em;
+      padding-left: 1.25em;
+      text-indent: -1.25em;
+    }
+  }
+
+  .cv-publication-key {
+    font-family: $sans-serif;
+    font-size: 0.75em;
+  }
+
+  .cv-doi {
+    color: inherit;
+    font-family: $monospace;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Let entries use the full screen width on narrow phones. */
+  @media (max-width: 30em) {
+    .cv-entries {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.15em;
+
+      dt,
+      dd {
+        grid-column: 1;
+      }
+
+      dt:not(:first-child) {
+        margin-top: var(--cv-entry-gap);
+      }
+    }
+  }
+}

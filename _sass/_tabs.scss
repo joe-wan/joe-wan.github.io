@@ -1,0 +1,36 @@
+/* Shared tabs: IDs and labels come from each page's tab configuration. */
+.tabs__nav {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.25em;
+
+  .tabs__tab {
+    float: none;
+    width: auto;
+    padding: 0.35em 0.9em;
+    font-size: 0.75em;
+    line-height: 1.4;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      position: relative;
+      z-index: 1;
+      outline: 2px solid $primary-color;
+      outline-offset: 3px;
+    }
+
+    &[aria-selected="true"] {
+      color: #fff;
+      background-color: $primary-color;
+      border-color: $primary-color;
+    }
+  }
+}
+
+[data-tab-panel][hidden] {
+  display: none;
+}

@@ -1,0 +1,13 @@
+{% comment %}
+Reusable tab navigation. Wrap this include and its panels in <div data-tabs>.
+Pass id, items (each with id and label), and optionally default, label,
+prefer_locale, and before_title. Items may also supply lang and title.
+Each panel needs id="GROUP-ITEM" and data-tab-panel="ITEM"; content can use
+markdown="1". Without JavaScript, all panels remain available in page order.
+{% endcomment %}
+{% assign default_tab = include.default | default: include.items.first.id %}
+<nav class="tabs__nav" role="tablist" aria-label="{{ include.label | default: 'Content views' | escape }}" data-tab-nav data-tab-default="{{ default_tab | escape }}"{% if include.prefer_locale %} data-tab-prefer-locale{% endif %}{% if include.before_title %} data-tab-before-title{% endif %}>
+  {% for tab in include.items %}
+    <a id="{{ include.id }}-tab-{{ tab.id }}" href="#{{ include.id }}-{{ tab.id }}" class="tabs__tab pagination--pager" role="tab" data-tab-target="{{ tab.id | escape }}" aria-controls="{{ include.id }}-{{ tab.id }}" aria-selected="{% if tab.id == default_tab %}true{% else %}false{% endif %}" tabindex="{% if tab.id == default_tab %}0{% else %}-1{% endif %}"{% if tab.lang %} lang="{{ tab.lang | escape }}"{% endif %}{% if tab.title %} data-tab-title="{{ tab.title | escape }}"{% endif %}>{{ tab.label | escape }}</a>
+  {% endfor %}
+</nav>

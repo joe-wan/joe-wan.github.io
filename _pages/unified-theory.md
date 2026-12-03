@@ -3,38 +3,17 @@ permalink: /unified-theory/
 title: A unified theory of community structure and function
 layout: single
 author_profile: true
+tabs:
+  - id: en
+    label: English
+    lang: en
+  - id: de
+    label: Deutsch
+    lang: de
+    title: Vereinigte Theorie der Gemeinschaftsstruktur und -funktion
 ---
 
 <style>
-  .project-language-nav {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 1.25em;
-  }
-
-  .project-language-nav .pagination--pager {
-    float: none;
-    width: auto;
-    padding: 0.35em 0.9em;
-    font-size: 0.75em;
-    line-height: 1.4;
-    cursor: pointer;
-  }
-
-  .project-language-nav .pagination--pager:hover {
-    text-decoration: none;
-  }
-
-  [data-project-language][hidden] {
-    display: none;
-  }
-
-  .project-language-nav [aria-current="true"] {
-    color: #fff;
-    background-color: #7a8288;
-    border-color: #7a8288;
-  }
-
   /* Override --figure-width or --wrap-gap on individual figures as needed. */
   :is(.right-figure, .left-figure, .centered-figure) {
     display: block;
@@ -161,12 +140,11 @@ author_profile: true
   }
 </style>
 
-<nav class="project-language-nav" aria-label="Language">
-  <a href="#en" class="pagination--pager" data-project-language-target="en" aria-controls="project-en" aria-current="true" lang="en">English</a>
-  <a href="#de" class="pagination--pager" data-project-language-target="de" aria-controls="project-de" lang="de">Deutsch</a>
-</nav>
+<div data-tabs markdown="1">
 
-<section id="project-en" lang="en" data-project-language="en" data-project-title="{{ page.title | escape }}" markdown="1">
+{% include tab-navigation.html id="project" items=page.tabs default="en" label="Language" prefer_locale=true before_title=true %}
+
+<section id="project-en" lang="en" data-tab-panel="en" markdown="1">
 
 &ldquo;A unified theory of community structure and function&rdquo; is a three-year project (2026&ndash;2029) made possible by the **Austrian Science Fund**'s ESPRIT program ([ESP4321625](https://www.fwf.ac.at/en/research-radar/10.55776/ESP4321625)).
 The project is hosted by the [AG Biodiversity Sciences](https://biologie.uni-graz.at/en/unsere-forschung/ag-biodiversity-sciences-adam-clark) (Assoz. Prof. [**Adam T. Clark**](https://www.adamclarktheecologist.com/)) at the University of Graz, and led by principal
@@ -226,7 +204,7 @@ Overall, this project will reveal fundamental rules that complete existing ecolo
 
 </section>
 
-<section id="project-de" lang="de" data-project-language="de" data-project-title="Vereinigte Theorie der Gemeinschaftsstruktur und -funktion" markdown="1">
+<section id="project-de" lang="de" data-tab-panel="de" markdown="1">
 
 Das dreijährige Projekt &bdquo;Vereinigte Theorie der Gemeinschaftsstruktur und -funktion&ldquo; (2026&ndash;2029) wird im Rahmen des ESPRIT-Programms ([ESP4321625](https://www.fwf.ac.at/forschungsradar/10.55776/ESP4321625)) des Österreichischen Wissenschaftsfonds (FWF) gefördert.
 Das Projekt ist an der [Arbeitsgruppe Biodiversitätswissenschaften](https://biologie.uni-graz.at/en/unsere-forschung/ag-biodiversity-sciences-adam-clark) (Assoz. Prof. [Adam T. Clark](https://www.adamclarktheecologist.com/)) an der Universität Graz angesiedelt und wird von Dr. [Joe Wan](https://joe-wan.github.io/) geleitet.
@@ -285,98 +263,4 @@ Insgesamt wird dieses Projekt Grundregeln aufzeigen, die die bisherigen ökologi
 
 </section>
 
-<script>
-  (function () {
-    const navigation = document.querySelector('.project-language-nav');
-    const sections = Array.from(document.querySelectorAll('[data-project-language]'));
-    const links = Array.from(navigation.querySelectorAll('[data-project-language-target]'));
-    const page = navigation.closest('.page__inner-wrap');
-    const header = page && page.querySelector('header');
-    const title = header && header.querySelector('.page__title');
-    const originalTitle = title && title.textContent.trim();
-    const originalDocumentTitle = document.title;
-
-    if (header) {
-      header.before(navigation);
-    }
-
-    function showLanguage(language) {
-      const selectedSection = sections.find(function (section) {
-        return section.dataset.projectLanguage === language;
-      });
-
-      sections.forEach(function (section) {
-        section.hidden = section.dataset.projectLanguage !== language;
-      });
-
-      links.forEach(function (link) {
-        if (link.dataset.projectLanguageTarget === language) {
-          link.setAttribute('aria-current', 'true');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-
-      if (title) {
-        title.textContent = selectedSection.dataset.projectTitle;
-        title.lang = language;
-        document.title = originalDocumentTitle.replace(originalTitle, selectedSection.dataset.projectTitle);
-      }
-    }
-
-    function preferredLanguage() {
-      const languages = navigator.languages && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || 'en'];
-
-      for (const locale of languages) {
-        const language = locale.toLowerCase().split('-')[0];
-        if (language === 'en' || language === 'de') {
-          return language;
-        }
-      }
-      return 'en';
-    }
-
-    function syncWithHash() {
-      let hash = '';
-      try {
-        hash = decodeURIComponent(window.location.hash.slice(1));
-      } catch (error) {
-        // A malformed hash falls back to the browser's preferred language.
-      }
-
-      // Language hashes select content without creating a scroll destination.
-      if (hash === 'en' || hash === 'de') {
-        showLanguage(hash);
-        return;
-      }
-
-      const target = document.getElementById(hash);
-      const section = target && target.closest('[data-project-language]');
-      showLanguage(section ? section.dataset.projectLanguage : preferredLanguage());
-    }
-
-    links.forEach(function (link) {
-      link.addEventListener('click', function (event) {
-        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
-          return;
-        }
-
-        event.preventDefault();
-        // Bypass the theme's smooth-scroll handler for these state-only links.
-        event.stopImmediatePropagation();
-        const hash = link.getAttribute('href');
-        if (window.location.hash !== hash) {
-          window.history.pushState(null, '', hash);
-        }
-        syncWithHash();
-      });
-    });
-
-    window.addEventListener('hashchange', syncWithHash);
-    window.addEventListener('popstate', syncWithHash);
-    window.addEventListener('languagechange', syncWithHash);
-    syncWithHash();
-  }());
-</script>
+</div>
