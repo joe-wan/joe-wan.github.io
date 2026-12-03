@@ -6,7 +6,7 @@ layout: archive
 title: Curriculum Vitae
 ---
 
-Version: August 20, 2026 [<i class="fa fa-fw fa-link" aria-hidden="true"></i>]({{ site.url }}/assets/documents/wan-cv-20260820.pdf)
+Version: December 3, 2026 [<i class="fa fa-fw fa-link" aria-hidden="true"></i>]({{ site.url }}/assets/documents/wan-cv-20261203.pdf)
 
 <!-- Try to use JS to make view window taller?
 } -->
@@ -17,4 +17,4 @@ Version: August 20, 2026 [<i class="fa fa-fw fa-link" aria-hidden="true"></i>]({
 </script>
 
 
-<embed src="{{ site.url }}/assets/documents/wan-cv-20260820.pdf" type="application/pdf"/>
+<embed src="{{ site.url }}/assets/documents/wan-cv-20261203.pdf" type="application/pdf"/>
