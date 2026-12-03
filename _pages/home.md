@@ -4,7 +4,7 @@ permalink: /
 layout: landing
 
 header:
-  overlay_image: /assets/images/fragment_tall.jpg
+  overlay_image: /assets/images/fragment-tall.jpg
   overlay_filter: rgba(30, 30, 30, 0.3)
   cta_url: /about/
   cta_label: "Read more about my work."

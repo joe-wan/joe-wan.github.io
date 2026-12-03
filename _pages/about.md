@@ -7,9 +7,9 @@ author_profile: true
 title: About
 
 # header:
-#  overlay_image: /assets/images/sambucus_long_green.jpg
+#  overlay_image: /assets/images/sambucus-long-green.jpg
 #  overlay_filter: rgba(30, 30, 30, 0.3)
-#  overlay_image: /assets/images/fragment_longer.jpg
+#  overlay_image: /assets/images/fragment-longer.jpg
 ---
 As living things seek sustenance, they transform their environment and help or hurt the organisms around them. Using mathematics and experiments, I work to understand the importance of these species interactions from **the smallest to the largest** scales of biological complexity.
 

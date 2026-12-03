@@ -51,7 +51,7 @@ atom_feed:
 blog:
   title: "The Germ of Alibi"
   excerpt: "Infrequent thoughts on ecology, bioinformatics, natural history"
-  overlay_image: /assets/images/sambucus_long_green.jpg
+  overlay_image: /assets/images/sambucus-long-green.jpg
   overlay_filter: rgba(18, 54, 0, 0.6) # Lighter version: rgba(103, 152, 78, 0.5)
 
 # SEO Related
@@ -85,7 +85,7 @@ analytics:
 # Site Author
 author:
   name             : "Joe Wan (萬舟)"
-  avatar           : assets/images/photo_square.jpg
+  avatar           : assets/images/photo-square.jpg
   bio              : "Community ecologist, theoretician, natural historian. Independent post-doc @ Univerity of Graz."
   location         : "Graz, Austria"
   email            :
