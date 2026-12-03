@@ -1,5 +1,5 @@
 ---
-permalink: /cv-test/
+permalink: /cv/
 title: Curriculum Vitae
 layout: single
 author_profile: true
