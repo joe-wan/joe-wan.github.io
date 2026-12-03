@@ -70,7 +70,7 @@
       {% if author.twitter %}
         <li>
           <a href="https://twitter.com/{{ author.twitter }}" itemprop="sameAs">
-            <i class="fa fa-fw fa-twitter-square" aria-hidden="true"></i> Twitter
+            {% include social-icon.html name="twitter" %} Twitter
           </a>
         </li>
       {% endif %}

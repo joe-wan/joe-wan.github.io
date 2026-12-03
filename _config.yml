@@ -92,6 +92,7 @@ author:
   mail_obf         : "qjoe.wanq@quni-grazq.at"
   uri              :
   bitbucket        :
+  bluesky          : "joe-wan.bsky.social"
   codepen          :
   dribbble         :
   flickr           :
@@ -108,7 +109,7 @@ author:
   stackoverflow    : # "123456/username" (the last part of your profile url, e.g. http://stackoverflow.com/users/123456/username)
   steam            :
   tumblr           :
-  # twitter          : "joe_wan_eco"
+  twitter          : "joe_wan_eco"
   vine             :
   weibo            :
   xing             :

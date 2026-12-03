@@ -1,0 +1,11 @@
+{% if include.handle and include.handle != empty %}
+  {% assign bluesky_url = include.handle | remove_first: '@' %}
+  {% unless bluesky_url contains '://' %}
+    {% assign bluesky_url = bluesky_url | prepend: 'https://bsky.app/profile/' %}
+  {% endunless %}
+  <li>
+    <a href="{{ bluesky_url | escape }}" itemprop="sameAs">
+      {% include social-icon.html name="bluesky" %} Bluesky
+    </a>
+  </li>
+{% endif %}

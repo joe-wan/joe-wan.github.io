@@ -45,10 +45,17 @@
   .fa {
     color: mix(#fff, $gray, 25%);
   }
+
+  .social-icon {
+    width: 1em;
+    height: 0.8em;
+    vertical-align: -0.05em;
+    background-color: currentColor;
+  }
 }
 
 .page__footer-copyright {
-  font-family: $global-font-family;
+  font-family: $sans-serif;
   font-size: $type-size-7;
 }
 

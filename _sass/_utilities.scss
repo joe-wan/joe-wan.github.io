@@ -69,7 +69,7 @@ body:hover .visually-hidden button {
   position: fixed;
   z-index: 20;
   margin: 0;
-  font-family: $sans-serif;
+  font-family: $global-font-family;
   white-space: nowrap;
 }
 
@@ -177,6 +177,32 @@ body:hover .visually-hidden button {
   position: relative;
   top: -0.1em;
   vertical-align: middle;
+}
+
+/* SVG social icons, sized to match Font Awesome's fixed-width icons. */
+.social-icon,
+.social-icons .social-icon {
+  display: inline-block;
+  width: 1.28571429em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: #000;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.social-icon--bluesky {
+  -webkit-mask-image: url("../images/bluesky.svg");
+  mask-image: url("../images/bluesky.svg");
+}
+
+.social-icon--twitter {
+  -webkit-mask-image: url("../images/twitter.svg");
+  mask-image: url("../images/twitter.svg");
 }
 
 /* social icons*/

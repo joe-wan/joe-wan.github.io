@@ -1,0 +1,42 @@
+/* Self-hosted TeX Gyre Pagella */
+@font-face {
+  font-family: "TeX Gyre Pagella";
+  src: url("../fonts/texgyrepagella-regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TeX Gyre Pagella";
+  src: url("../fonts/texgyrepagella-italic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TeX Gyre Pagella";
+  src: url("../fonts/texgyrepagella-bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TeX Gyre Pagella";
+  src: url("../fonts/texgyrepagella-bolditalic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Hina Mincho, subset to the author's name: 萬舟. */
+@font-face {
+  font-family: "Hina Mincho";
+  src: url("../fonts/hina-mincho-name-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+821F, U+842C;
+}

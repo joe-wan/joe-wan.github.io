@@ -1,0 +1,9 @@
+Hina Mincho Regular (400), subset to the name 萬舟.
+
+Source: Google Fonts Hina Mincho, version 16.
+CSS request: https://fonts.googleapis.com/css2?family=Hina+Mincho&text=%E8%90%AC%E8%88%9F&display=swap
+Project: https://github.com/google/fonts/tree/main/ofl/hinamincho
+License: SIL Open Font License 1.1; see hina-mincho-OFL.txt.
+
+The @font-face unicode-range restricts this font to U+821F (舟) and U+842C (萬).
+If the Chinese name changes, regenerate the subset and update unicode-range.

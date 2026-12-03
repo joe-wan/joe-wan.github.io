@@ -52,7 +52,6 @@ author_profile: true
   }
 
   :is(.right-figure, .left-figure, .centered-figure) figcaption {
-    font-family: inherit;
     margin: 0;
   }
 
@@ -137,7 +136,7 @@ author_profile: true
   .picture-text {
     position: absolute;
     transition: none;
-    font-family: Palatino, serif;
+    font-family: "TeX Gyre Pagella", Palatino, "Palatino Linotype", "Palatino LT Std", "Palatino Nova", "Book Antiqua", "P052", "URW Palladio L", "FPL Neu", Domitian, Georgia, serif;
     font-size: 7cqw;
     font-weight: normal;
     line-height: 1;
