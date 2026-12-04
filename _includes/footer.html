@@ -1,16 +1,22 @@
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-    {% if site.author.google_scholar %}
-      <li><a href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}"><i class="fa fa-fw fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a></li>
-    {% endif %}
-    {% if site.author.github %}
-      <li><a href="https://github.com/{{ site.author.github }}"><i class="fa fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
-    {% endif %}
-    <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | absolute_url }}{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-  </ul>
+{% if page.author and site.data.authors[page.author] %}
+  {% assign author = site.data.authors[page.author] %}
+{% else %}
+  {% assign author = site.author %}
+{% endif %}
+<div class="page__footer-inner{% if include.hide_follow %} page__footer-inner--no-follow{% elsif include.rss_only %} page__footer-inner--rss-only{% endif %}">
+  <div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="http://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+  {% unless include.hide_follow %}
+  <div class="page__footer-follow">
+    <ul class="social-icons">
+      {% unless include.rss_only %}
+        {% include author-link.html type="email" %}
+        {% include author-link.html type="scholar" %}
+      {% endunless %}
+      {% include author-link.html type="rss" %}
+    </ul>
+  </div>
+  {% endunless %}
+  <a class="page__footer-mark" href="{{ '/' | relative_url }}" aria-label="Home">
+    <img src="{{ '/assets/images/seal.svg' | relative_url }}" alt="" aria-hidden="true" width="30" height="30">
+  </a>
 </div>
-
-<div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="http://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>

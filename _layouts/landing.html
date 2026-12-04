@@ -1,6 +1,11 @@
 ---
 ---
 
+{% if page.author and site.data.authors[page.author] %}
+  {% assign author = site.data.authors[page.author] %}
+{% else %}
+  {% assign author = site.author %}
+{% endif %}
 {% if page.header.overlay_image contains "://" %}
   {% capture overlay_img_path %}{{ page.header.overlay_image }}{% endcapture %}
 {% elsif page.header.overlay_image %}
@@ -45,24 +50,14 @@
             {% if page.landing.show_icons %}
               <div class="landing-follow">
                 <ul class="social-icons">
-                  {% if site.author.mail_obf %}
-                    <li><a href="mailto:{{ site.author.mail_obf }}" onmouseover="this.href=this.href.replace(/q/g,'');">
-                      <i class="fa fa-fw fa-envelope" aria-hidden="true"></i> Email
-                    </a></li>
+                  {% include author-link.html type="email" %}
+                  {% if author.facebook %}
+                    <li><a href="https://facebook.com/{{ author.facebook }}"><i class="fa fa-fw fa-facebook-square" aria-hidden="true"></i> Facebook</a></li>
                   {% endif %}
-                  {% if site.author.facebook %}
-                    <li><a href="https://facebook.com/{{ site.author.facebook }}"><i class="fa fa-fw fa-facebook-square" aria-hidden="true"></i> Facebook</a></li>
+                  {% if author.bitbucket %}
+                    <li><a href="http://bitbucket.org/{{ author.bitbucket }}"><i class="fa fa-fw fa-bitbucket" aria-hidden="true"></i> Bitbucket</a></li>
                   {% endif %}
-                  {% if site.author.github %}
-                    <!-- <li><a href="http://github.com/{{ site.author.github }}"><i class="fa fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li> -->
-                  {% endif %}
-                  {% if site.author.bitbucket %}
-                    <li><a href="http://bitbucket.org/{{ site.author.bitbucket }}"><i class="fa fa-fw fa-bitbucket" aria-hidden="true"></i> Bitbucket</a></li>
-                  {% endif %}
-                  {% if site.author.google_scholar %}
-                    <li><a href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}"><i class="fa fa-fw fa-graduation-cap" aria-hidden="true"></i> Scholar</a></li>
-                  {% endif %}
-                  <!-- <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | absolute_url }}{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li> -->
+                  {% include author-link.html type="scholar" %}
                 </ul>
               </div>
             {% endif %}
@@ -81,7 +76,7 @@
       </section>
       <footer class="landing-footer">
         <div class="landing-footer-inside">
-          <div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="http://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+          {% include footer.html rss_only=true %}
         </div>
       </footer>
     </div>

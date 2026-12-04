@@ -31,12 +31,12 @@
   font-display: swap;
 }
 
-/* Hina Mincho, subset to the author's name: 萬舟. */
+/* Custom Song Bold, restricted to the author's name: 萬舟. */
 @font-face {
-  font-family: "Hina Mincho";
-  src: url("../fonts/hina-mincho-name-regular.ttf") format("truetype");
+  font-family: "Custom Song";
+  src: url("../fonts/customsong-bold.ttf") format("truetype");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-display: swap;
   unicode-range: U+821F, U+842C;
 }

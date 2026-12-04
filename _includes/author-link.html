@@ -1,0 +1,16 @@
+{% case include.type %}
+  {% when "email" %}
+    {% if author.email %}
+      <li><a href="mailto:{{ author.email }}"><i class="fa fa-fw fa-envelope" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].email_label | default: "Email" }}</a></li>
+    {% elsif author.mail_obf %}
+      <li><a href="mailto:{{ author.mail_obf }}" onmouseover="this.href=this.href.replace(/q/g,'');" onfocus="this.href=this.href.replace(/q/g,'');" onclick="this.href=this.href.replace(/q/g,'');"><i class="fa fa-fw fa-envelope" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].email_label | default: "Email" }}</a></li>
+    {% elsif author.mailhide %}
+      <li><a href="{{ author.mailhide }}" onclick="window.open('{{ author.mailhide }}', '', 'toolbar=0,scrollbars=0,location=0,statusbar=0,menubar=0,resizable=0,width=500,height=300'); return false;" title="Reveal this e-mail address"><i class="fa fa-fw fa-envelope" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].email_label | default: "Email" }}</a></li>
+    {% endif %}
+  {% when "scholar" %}
+    {% if author.google_scholar %}
+      <li><a href="https://scholar.google.com/citations?user={{ author.google_scholar }}" itemprop="sameAs"><i class="fa fa-fw fa-graduation-cap" aria-hidden="true"></i> Scholar</a></li>
+    {% endif %}
+  {% when "rss" %}
+    <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | absolute_url }}{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> RSS feed</a></li>
+{% endcase %}
