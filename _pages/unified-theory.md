@@ -202,6 +202,12 @@ This project aims to develop a new, unified theory that predicts **how many spec
 
 Overall, this project will reveal fundamental rules that complete existing ecological theories in order to **better predict the structure and function of ecological communities**. This will help us to understand how ecosystems might look in a changing world and how we can better protect them.
 
+## Publications
+
+<small>[PREPRINT]</small><br />
+**J. Wan**, H.-C. Lo, G.-Y. Chen, S.-C. Huang, J.-Z. Liu, C.-T. Tsai, and P.-J. Ke (2026). Invasion analysis for structured populations: analytical principles and numerical workflows. _bioRxiv_.
+DOI: <a href="https://doi.org/10.64898/2026.11.04.763670">10.64898/2026.11.04.763670<i class="fa fa-fw fa-link" aria-hidden="true"></i></a><a href="https://www.biorxiv.org/content/10.64898/2026.11.04.763670v1.full.pdf" aria-label="PDF" title="PDF" style="margin-left: 0.15em;"><i class="fa fa-fw fa-file-pdf-o" aria-hidden="true"></i></a> <a href="{% post_url 2026-12-04-invasion-analysis-for-structured-populations %}" aria-label="Blog post" title="Blog post" style="margin-left: 0.05em;"><i class="fa fa-fw fa-pencil-square-o" aria-hidden="true"></i></a>
+
 </section>
 
 <section id="project-de" lang="de" data-tab-panel="de" markdown="1">
@@ -260,6 +266,12 @@ Dieses Projekt hat das Ziel, eine neue, einheitliche Theorie zu entwickeln, die 
 {: start="3"}
 
 Insgesamt wird dieses Projekt Grundregeln aufzeigen, die die bisherigen ökologischen Theorien ergänzen, um **besser zu verstehen, wie ökologische Gemeinschaften strukturiert sind und funktionieren**. Das hilft uns einzuschätzen, wie Ökosysteme in einer sich verändernden Welt aussehen könnten und wie wir sie besser schützen können.
+
+## Publikationen
+
+<small>[PREPRINT]</small><br />
+**J. Wan**, H.-C. Lo, G.-Y. Chen, S.-C. Huang, J.-Z. Liu, C.-T. Tsai, and P.-J. Ke (2026). Invasion analysis for structured populations: analytical principles and numerical workflows. _bioRxiv_.
+DOI: <a href="https://doi.org/10.64898/2026.11.04.763670">10.64898/2026.11.04.763670<i class="fa fa-fw fa-link" aria-hidden="true"></i></a><a href="https://www.biorxiv.org/content/10.64898/2026.11.04.763670v1.full.pdf" aria-label="PDF" title="PDF" style="margin-left: 0.15em;"><i class="fa fa-fw fa-file-pdf-o" aria-hidden="true"></i></a> <a href="{% post_url 2026-12-04-invasion-analysis-for-structured-populations %}" aria-label="Blog post" title="Blog post" style="margin-left: 0.05em;"><i class="fa fa-fw fa-pencil-square-o" aria-hidden="true"></i></a>
 
 </section>
 
