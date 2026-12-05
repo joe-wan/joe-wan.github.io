@@ -33,6 +33,12 @@
     {% if post.read_time %}
       <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
-    {% if post.excerpt %}<p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify | strip_html | truncate: 160 }}</p>{% endif %}
+    {% capture snippet %}{% include prose-excerpt.html content=post.excerpt %}{% endcapture %}
+    {% assign snippet = snippet | strip %}
+    {% if snippet == empty %}
+      {% capture snippet %}{% include prose-excerpt.html content=post.content %}{% endcapture %}
+      {% assign snippet = snippet | strip %}
+    {% endif %}
+    {% if snippet != empty %}<p class="archive__item-excerpt" itemprop="description">{{ snippet | truncate: 160 }}</p>{% endif %}
   </article>
 </div>

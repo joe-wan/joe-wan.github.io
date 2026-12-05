@@ -1,0 +1,41 @@
+{%- comment -%}
+  Select the first nonempty paragraph outside embedded HTML blocks. Track nesting
+  so paragraphs inside figures or divs cannot become archive snippets.
+{%- endcomment -%}
+{%- assign excerpt_html = include.content | markdownify -%}
+{%- assign excerpt_fragments = excerpt_html | split: '<' -%}
+{%- assign excerpt_blocks = 'figure,figcaption,div,section,article,main,aside,table,blockquote,pre,script,style,iframe,svg,header,footer,nav,details,form,canvas,video,audio,template,noscript' | split: ',' -%}
+{%- assign excerpt_depth = 0 -%}
+{%- assign excerpt_in_paragraph = false -%}
+{%- assign excerpt_text = '' -%}
+{%- for fragment in excerpt_fragments offset: 1 -%}
+  {%- assign excerpt_tag = fragment | split: '>' | first -%}
+  {%- assign excerpt_tag_name = excerpt_tag | split: ' ' | first | downcase -%}
+  {%- assign excerpt_tag_initial = excerpt_tag_name | slice: 0, 1 -%}
+  {%- assign excerpt_block_name = excerpt_tag_name | remove_first: '/' -%}
+  {%- if excerpt_blocks contains excerpt_block_name -%}
+    {%- if excerpt_tag_initial == '/' -%}
+      {%- assign excerpt_depth = excerpt_depth | minus: 1 | at_least: 0 -%}
+    {%- else -%}
+      {%- assign excerpt_tag_end = excerpt_tag | strip | slice: -1, 1 -%}
+      {%- unless excerpt_tag_end == '/' -%}
+        {%- assign excerpt_depth = excerpt_depth | plus: 1 -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if excerpt_tag_name == 'p' and excerpt_depth == 0 -%}
+    {%- assign excerpt_in_paragraph = true -%}
+  {%- elsif excerpt_tag_name == '/p' and excerpt_depth == 0 -%}
+    {%- assign excerpt_in_paragraph = false -%}
+    {%- assign excerpt_text = excerpt_text | strip -%}
+    {%- if excerpt_text != empty -%}{%- break -%}{%- endif -%}
+  {%- endif -%}
+  {%- if excerpt_in_paragraph and excerpt_depth == 0 -%}
+    {%- if excerpt_tag_name == 'br' or excerpt_tag_name == 'br/' -%}
+      {%- assign excerpt_text = excerpt_text | append: ' ' -%}
+    {%- endif -%}
+    {%- assign excerpt_fragment_text = fragment | remove_first: excerpt_tag | remove_first: '>' -%}
+    {%- assign excerpt_text = excerpt_text | append: excerpt_fragment_text -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- excerpt_text | split: ' ' | join: ' ' -}}

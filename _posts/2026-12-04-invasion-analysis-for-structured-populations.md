@@ -4,14 +4,14 @@ title: "New paper: *Invasion analysis for structured populations*"
 date: 2026-11-06
 ---
 
+<div class="post-note">Also posted as a <a href="https://bsky.app/profile/joe-wan.bsky.social/post/3n3uu6sr7ik2x">Bluesky thread&nbsp;<span class="social-icon social-icon--bluesky" style="width: 1em; background-color: currentColor;" aria-hidden="true"></span></a>.</div>
+
 <figure style="display: block; float: right; width: 220px; max-width: 45%; margin: 0 0 1em 1.5em;">
   <img src="{{ '/assets/images/structured-invasion-toy-model.svg' | relative_url }}" alt="A structured plant population with juveniles maturing into adults, adults producing juveniles, and competition from another species." style="margin-bottom: 0.5em;">
   <figcaption>A toy model with stage structure: a plant with two stages, which are impacted by a competitor.</figcaption>
 </figure>
 
 Ever worked with an ecological model where individuals differ within species—for instance, by age class? Our new preprint, [*Invasion analysis for structured populations: analytical principles and numerical workflows*](https://doi.org/10.64898/2026.11.04.763670), shows how to correctly analyze these models to determine who will persist.
-
-*[Also posted as a <a href="https://bsky.app/profile/joe-wan.bsky.social/post/3n3uu6sr7ik2x">Bluesky thread&nbsp;<span class="social-icon social-icon--bluesky" style="width: 1em; background-color: currentColor;" aria-hidden="true"></span></a>.]*
 
 Turns out, the answer is surprisingly simple!
 
